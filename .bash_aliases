@@ -95,7 +95,7 @@ findtext() { grep -rnIHi "$1" .; }                                   # find text
 findfile() { find . -iname "*$1*"; }                                  # find file by (partial) name
 findcd() { cd "$(find . -type d -iname "*$1*" | head -1)"; }       # find dir by name and cd into it
 findopen() { nano "$(find . -type f -iname "*$1*" | head -1)"; }      # find file by name and open it
-alias biggest='du -ah . | sort -rh | head -50'                  # biggest files/dirs in current folder
+alias biggestfiles='du -ah . | sort -rh | head -50'                  # biggest files/dirs in current folder
 
 # ==============================================================================
 # GIT CONVENIENCE
@@ -194,8 +194,7 @@ alias chmodx='chmod +x'
 alias bashrc='nano ~/.bashrc'
 alias reload='source ~/.bashrc'
 
-alias h='history'
-alias hg='history | grep' # Search history easily
+alias historygrep='history | grep' # Search history easily
 
 alias path='echo -e ${PATH//:/\\n}'      # print $PATH, one entry per line
 alias now='date +"%Y-%m-%d %H:%M:%S"'
