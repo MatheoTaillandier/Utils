@@ -72,6 +72,7 @@ alias emptytrash='trash-empty'
 # ==============================================================================
 # Resources info
 alias memuse="free -m | awk 'NR==2 {printf \"Memory Usage: %.1fGB / %.1fGB (%.1f%%) | Available: %.1fGB\n\", \$3/1024, \$2/1024, \$3*100/\$2, \$7/1024}'"
+alias cpuuse="top -bn2 -d 0.2 | grep '%Cpu' | tail -n1 | awk -F'[,:]' '{printf \"CPU Usage: %.1f%%\n\", 100 - \$5}'"
 
 # Quick check on top processes
 alias topcpu='ps -eo %cpu,comm --sort=-%cpu | grep -v " ps$" | head -11'
