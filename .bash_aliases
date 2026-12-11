@@ -116,6 +116,7 @@ gitrebasehead() {
 }
 
 alias gitdiffstat='git diff --stat'
+alias gitdiffheadstat='git diff HEAD --stat'
 gitdiffbase() { git diff "$(git merge-base HEAD main)"; }
 alias gitdiffmain='git diff main'
 alias gitundo='git reset --soft HEAD~1'
